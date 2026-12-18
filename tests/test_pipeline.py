@@ -34,6 +34,11 @@ def test_full_pipeline_offline_and_cached(project):
     figs = {f.stem for f in (project / "reports" / "figures").glob("*.png")}
     assert {"test_scores", "class_recall", "confusion", "reliability", "minimal_pairs",
             "learning_curves", "agreement"} <= figs  # fmt: skip
+    page = (project / "docs" / "index.html").read_text()
+    assert "has not been run for this report" in page  # no llm / sec / agent yet
+    assert "None" not in page and "Undefined" not in page
+    assert (project / "docs" / ".nojekyll").exists()
+    assert (project / "docs" / "assets" / "test_scores.png").exists()
 
     # second run: every fit comes from the cache, so the numbers are identical
     cli.main(["train"])
@@ -108,9 +113,16 @@ def test_api_stages_offline(project, fake_labeler):
     assert json.loads((project / "reports" / "agent.json").read_text())["runs"]
     from finsent.pipeline import figures
 
+    cli.main(["eda"])
     cli.main(["train", "--quick"])  # fits are cached from the stages above
     figures.run(cfg)  # now with llm.json and agent.json
     assert (project / "reports" / "figures" / "agent_tests.png").exists()
+    from finsent.pipeline import report
+
+    page = report.run(cfg).read_text()
+    assert "Can you fool the agent?" in page and "chart-agent" in page
+    assert "has not been run for this report" not in page
+    assert "None" not in page and "Undefined" not in page
 
 
 def load_config_full(cfg):

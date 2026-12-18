@@ -4,6 +4,7 @@ ingest  -> data/raw/ (PhraseBank CSV + agreement files)
 eda     -> reports/eda.json, reports/figures/eda/*.png
 train   -> reports/results.json (fits and predictions cached in models/cache)
 figures -> reports/figures/*.png (from the JSON reports)
+report  -> docs/index.html (+ docs/assets/*.png), for GitHub Pages
 
 optional (API keys, the [llm] extra):
 llm     -> reports/llm.json    (Step 5: the LLM as a classifier)
@@ -18,7 +19,7 @@ import time
 from collections.abc import Callable
 
 from ..config import PipelineConfig
-from . import agent, eda, figures, ingest, llm, sec, train
+from . import agent, eda, figures, ingest, llm, report, sec, train
 
 log = logging.getLogger("finsent")
 
@@ -27,6 +28,7 @@ STAGES: dict[str, Callable[..., object]] = {
     "eda": eda.run,
     "train": train.run,
     "figures": figures.run,
+    "report": report.run,
 }
 
 #: stages that only run when named explicitly (optional dependencies, API keys)
