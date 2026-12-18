@@ -16,6 +16,8 @@ import warnings
 from pathlib import Path
 
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
+# let TensorFlow share the GPU with PyTorch (the notebook's set_memory_growth)
+os.environ.setdefault("TF_FORCE_GPU_ALLOW_GROWTH", "true")
 
 from .config import DEFAULT_CONFIG, load_config  # noqa: E402
 from .pipeline import EXTRA_STAGES, STAGES, run  # noqa: E402
