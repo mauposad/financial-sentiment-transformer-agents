@@ -1,0 +1,322 @@
+{
+ "meta": {
+  "created": "2026-12-18 22:03 UTC",
+  "seed": 2027,
+  "tokenizer": "yiyanghkust/finbert-tone"
+ },
+ "n_raw": 4846,
+ "n_clean": 4838,
+ "n_duplicates": 8,
+ "splits": {
+  "train": 3870,
+  "test": 968,
+  "tr": 3096,
+  "val": 774
+ },
+ "class_counts": {
+  "all": {
+   "negative": 604,
+   "neutral": 2872,
+   "positive": 1362
+  },
+  "train": {
+   "negative": 483,
+   "neutral": 2297,
+   "positive": 1090
+  },
+  "test": {
+   "negative": 121,
+   "neutral": 575,
+   "positive": 272
+  },
+  "tr": {
+   "negative": 386,
+   "neutral": 1838,
+   "positive": 872
+  },
+  "val": {
+   "negative": 97,
+   "neutral": 459,
+   "positive": 218
+  }
+ },
+ "agreement_by_class": {
+  "negative": {
+   "100": 303,
+   "75": 117,
+   "66": 94,
+   "50": 90
+  },
+  "neutral": {
+   "100": 1386,
+   "75": 755,
+   "66": 389,
+   "50": 342
+  },
+  "positive": {
+   "100": 570,
+   "75": 317,
+   "66": 280,
+   "50": 195
+  }
+ },
+ "unanimous_share": {
+  "negative": 0.5016556291390728,
+  "neutral": 0.48259052924791085,
+  "positive": 0.4185022026431718
+ },
+ "baseline_test": {
+  "accuracy": 0.59400826446281,
+  "macro_f1": 0.2484337869950313
+ },
+ "words": {
+  "mean": 23.089913187267467,
+  "median": 21.0,
+  "p95": 42.0,
+  "max": 81
+ },
+ "tokens": {
+  "mean": 30.310872261264986,
+  "median": 28.0,
+  "p95": 56.0,
+  "max": 134,
+  "maxlen": 64,
+  "truncated": 75,
+  "truncated_share": 0.015502273666804465
+ },
+ "tokenizer": {
+  "vocab_size": 30873,
+  "max_train_id": 30805,
+  "fits_vocabulary": true,
+  "subword_share": 0.1087845336136908,
+  "unk_share": 9.491268033409264e-05,
+  "examples": [
+   {
+    "sentence": "Nokia reported a stronger than expected operating profit in Finland.",
+    "tokens": [
+     "nokia",
+     "reported",
+     "a",
+     "stronger",
+     "than",
+     "expected",
+     "operating",
+     "profit",
+     "in",
+     "finland",
+     "."
+    ],
+    "ids": [
+     3,
+     8827,
+     330,
+     11,
+     1752,
+     74,
+     162,
+     51,
+     358,
+     10,
+     23745,
+     48,
+     4
+    ]
+   },
+   {
+    "sentence": "AstraZeneca's sales slumped due to regulatory headwinds in the EU.",
+    "tokens": [
+     "astrazeneca",
+     "'",
+     "s",
+     "sales",
+     "slu",
+     "##mpe",
+     "##d",
+     "due",
+     "to",
+     "regulatory",
+     "headwinds",
+     "in",
+     "the",
+     "eu",
+     "."
+    ],
+    "ids": [
+     3,
+     13500,
+     5674,
+     58,
+     45,
+     15242,
+     23336,
+     251,
+     73,
+     9,
+     257,
+     4520,
+     10,
+     6,
+     3484,
+     48,
+     4
+    ]
+   }
+  ]
+ },
+ "polar_words": {
+  "negative": [
+   {
+    "word": "pretax",
+    "count": 12,
+    "log_odds": 4.147764830284682
+   },
+   {
+    "word": "negative",
+    "count": 10,
+    "log_odds": 3.9764824095119953
+   },
+   {
+    "word": "warning",
+    "count": 10,
+    "log_odds": 3.9764824095119953
+   },
+   {
+    "word": "laid",
+    "count": 8,
+    "log_odds": 3.7716011815135
+   },
+   {
+    "word": "year-on-year",
+    "count": 8,
+    "log_odds": 3.7716011815135
+   },
+   {
+    "word": "slipped",
+    "count": 7,
+    "log_odds": 3.6517195092001957
+   },
+   {
+    "word": "down",
+    "count": 66,
+    "log_odds": 3.602496413824731
+   },
+   {
+    "word": "compared",
+    "count": 52,
+    "log_odds": 3.5591684660816716
+   },
+   {
+    "word": "decreased",
+    "count": 51,
+    "log_odds": 3.5378081313525973
+   },
+   {
+    "word": "strike",
+    "count": 6,
+    "log_odds": 3.516093874972558
+   },
+   {
+    "word": "loss",
+    "count": 53,
+    "log_odds": 3.4619584756725925
+   },
+   {
+    "word": "temporarily",
+    "count": 11,
+    "log_odds": 3.3720232834252206
+   },
+   {
+    "word": "corresponding",
+    "count": 33,
+    "log_odds": 3.3607499987433327
+   },
+   {
+    "word": "drop",
+    "count": 5,
+    "log_odds": 3.3598533302258407
+   },
+   {
+    "word": "ebit",
+    "count": 5,
+    "log_odds": 3.3598533302258407
+   }
+  ],
+  "positive": [
+   {
+    "word": "year-on-year",
+    "count": 18,
+    "log_odds": 3.706019694944443
+   },
+   {
+    "word": "rose",
+    "count": 77,
+    "log_odds": 3.563665027793679
+   },
+   {
+    "word": "narrowed",
+    "count": 14,
+    "log_odds": 3.465909982354523
+   },
+   {
+    "word": "grew",
+    "count": 28,
+    "log_odds": 3.4446574737736793
+   },
+   {
+    "word": "improved",
+    "count": 13,
+    "log_odds": 3.395989036555017
+   },
+   {
+    "word": "pretax",
+    "count": 13,
+    "log_odds": 3.395989036555017
+   },
+   {
+    "word": "won",
+    "count": 24,
+    "log_odds": 3.292481595695601
+   },
+   {
+    "word": "versus",
+    "count": 10,
+    "log_odds": 3.1520479135678636
+   },
+   {
+    "word": "increased",
+    "count": 68,
+    "log_odds": 3.09488166742495
+   },
+   {
+    "word": "positive",
+    "count": 19,
+    "log_odds": 3.064662954052397
+   },
+   {
+    "word": "liters",
+    "count": 9,
+    "log_odds": 3.0558130919963196
+   },
+   {
+    "word": "corresponding",
+    "count": 50,
+    "log_odds": 2.9297453777392066
+   },
+   {
+    "word": "ago",
+    "count": 16,
+    "log_odds": 2.8993494256236065
+   },
+   {
+    "word": "diluted",
+    "count": 7,
+    "log_odds": 2.8308228180889454
+   },
+   {
+    "word": "expands",
+    "count": 7,
+    "log_odds": 2.8308228180889454
+   }
+  ]
+ }
+}

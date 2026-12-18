@@ -88,3 +88,14 @@ def test_encode_pads_and_truncates(tokenizer):
 def test_token_lengths_are_untruncated(tokenizer):
     n = text.token_lengths(tokenizer, ["net " * 100])
     assert n[0] == 102
+
+
+def test_polar_words_rank_class_markers(phrasebank_df):
+    from finsent.pipeline.eda import polar_words
+
+    df = data.clean(phrasebank_df)
+    out = polar_words(df, k=5, min_count=2)
+    neg = {w["word"] for w in out["negative"]}
+    pos = {w["word"] for w in out["positive"]}
+    assert neg & {"fell", "loss", "dropped", "weak", "cut"}
+    assert pos & {"rose", "profit", "growth", "strong", "record"}

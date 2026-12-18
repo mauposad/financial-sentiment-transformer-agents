@@ -15,7 +15,12 @@ def test_cli_rejects_unknown_stage(capsys):
 def test_full_pipeline_offline_and_cached(project):
     cli.main(["all"])
     results = json.loads((project / "reports" / "results.json").read_text())
-    assert set(STAGES) >= {"ingest", "train"}
+    assert set(STAGES) >= {"ingest", "eda", "train"}
+    eda = json.loads((project / "reports" / "eda.json").read_text())
+    assert eda["n_clean"] == eda["splits"]["train"] + eda["splits"]["test"]
+    assert eda["tokenizer"]["fits_vocabulary"]
+    for f in ("class_agreement", "token_lengths", "polar_words"):
+        assert (project / "reports" / "figures" / "eda" / f"{f}.png").stat().st_size > 1000
     assert results["meta"]["quick"] is False
     assert {"baseline", "model_a", "finbert"} <= set(results["test"])
     assert results["test"]["model_a"]["params"] > 0
