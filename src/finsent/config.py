@@ -82,6 +82,7 @@ class SecConfig:
 class AgentConfig:
     vendor_key_env: str = "ALPHAVANTAGE_API_KEY"
     max_vendor_calls: int = 5
+    pause: float = 10.0  # seconds between live agent runs
     extra_models: tuple[str, ...] = ()
 
 

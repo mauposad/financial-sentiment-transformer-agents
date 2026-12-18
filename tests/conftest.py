@@ -84,6 +84,10 @@ learning_rate = 1e-3
 [finbert]
 name = "{finbert}"
 batch_size = 8
+[llm]
+pause = 0
+[agent]
+pause = 0
 [sec]
 ticker = "MSFT"
 labeled = "data/sec/labeled.json"
@@ -131,3 +135,28 @@ def project(tmp_path, phrasebank_dir, tokenizer, monkeypatch):
 
     monkeypatch.setattr(finsent.cli, "load_config", load)
     return root
+
+
+def keyword_label(sentence: str) -> str:
+    s = sentence.lower()
+    if any(w in s for w in WORDS["negative"] + ["drop", "decreased", "lowered", "not"]):
+        return "negative"
+    if any(w in s for w in WORDS["positive"] + ["rise", "increased", "raised", "grew"]):
+        return "positive"
+    return "neutral"
+
+
+@pytest.fixture
+def fake_labeler():
+    """A labeler that reads the numbered prompt and labels each sentence by keywords."""
+    import re
+
+    calls = []
+
+    def label(prompt: str):
+        calls.append(prompt)
+        lines = re.findall(r"^\d+\. (.*)$", prompt, flags=re.M)
+        return [keyword_label(x) for x in lines], 40 * len(lines)
+
+    label.calls = calls
+    return label

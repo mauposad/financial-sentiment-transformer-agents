@@ -3,6 +3,11 @@
 ingest  -> data/raw/ (PhraseBank CSV + agreement files)
 eda     -> reports/eda.json, reports/figures/eda/*.png
 train   -> reports/results.json (fits and predictions cached in models/cache)
+
+optional (API keys, the [llm] extra):
+llm     -> reports/llm.json    (Step 5: the LLM as a classifier)
+sec     -> reports/sec.json    (Step 5: brand-new SEC filing sentences)
+agent   -> reports/agent.json  (Step 6: poisoned tools vs a tool-using agent)
 """
 
 from __future__ import annotations
@@ -12,7 +17,7 @@ import time
 from collections.abc import Callable
 
 from ..config import PipelineConfig
-from . import eda, ingest, train
+from . import agent, eda, ingest, llm, sec, train
 
 log = logging.getLogger("finsent")
 
@@ -23,10 +28,14 @@ STAGES: dict[str, Callable[..., object]] = {
 }
 
 #: stages that only run when named explicitly (optional dependencies, API keys)
-EXTRA_STAGES: dict[str, Callable[..., object]] = {}
+EXTRA_STAGES: dict[str, Callable[..., object]] = {
+    "llm": llm.run,
+    "sec": sec.run,
+    "agent": agent.run,
+}
 
 #: stages whose work depends on --quick
-QUICK_AWARE = {"train"}
+QUICK_AWARE = {"train", "llm", "sec", "agent"}
 
 
 def run(cfg: PipelineConfig, stages: list[str] | None = None, quick: bool = False) -> None:

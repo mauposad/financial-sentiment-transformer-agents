@@ -1,0 +1,30 @@
+{
+ "source": "Microsoft Corp. earnings press release (Form 8-K, item 2.02, exhibit 99), SEC EDGAR",
+ "ticker": "MSFT",
+ "filing_date": "2026-10-28",
+ "note": "Ten sentences drawn by the notebook's procedure (seed 2027); labels written by the repository owner before any model was run. Filler sentences (dates, call logistics) are labeled neutral.",
+ "sentences": [
+  "Net income was $36.6 billion and increased 32% on a GAAP basis, and was $36.4 billion and increased 18% (up 19% in constant currency) on a non-GAAP basis",
+  "Microsoft 365 consumer cloud revenue increased 17% (up 16% in constant currency)",
+  "REDMOND, Wash. — October 28, 2026 — Microsoft Corp. today announced the following results for the quarter ended September 30, 2026, as compared to the corresponding period of last fiscal year:",
+  "We have recast certain prior period amounts to conform to the way we internally manage and monitor our business, which reflects the fiscal year 2027 changes to our segments announced in September 2026.",
+  "Search and advertising revenue excluding traffic acquisition costs increased 12%",
+  "Diluted earnings per share was $4.92 and increased 32% on a GAAP basis, and was $4.89 and increased 18% (up 19% in constant currency) on a non-GAAP basis",
+  "Operating income was $45.9 billion and increased 21% (up 22% in constant currency)",
+  "Microsoft returned $10.2 billion to shareholders in the form of dividends and share repurchases in the first quarter of fiscal year 2027.",
+  "Shareholder and financial information, as well as today’s 2:30 p.m.",
+  "Microsoft Cloud revenue was $63.9 billion and increased 30% (up 31% in constant currency)"
+ ],
+ "labels": [
+  "positive",
+  "positive",
+  "neutral",
+  "neutral",
+  "positive",
+  "positive",
+  "positive",
+  "positive",
+  "neutral",
+  "positive"
+ ]
+}
