@@ -1,0 +1,39 @@
+"""The study as a sequence of stages, each reading the previous stage's artifacts.
+
+ingest  -> data/raw/ (PhraseBank CSV + agreement files)
+train   -> reports/results.json (fits and predictions cached in models/cache)
+"""
+
+from __future__ import annotations
+
+import logging
+import time
+from collections.abc import Callable
+
+from ..config import PipelineConfig
+from . import ingest, train
+
+log = logging.getLogger("finsent")
+
+STAGES: dict[str, Callable[..., object]] = {
+    "ingest": ingest.run,
+    "train": train.run,
+}
+
+#: stages that only run when named explicitly (optional dependencies, API keys)
+EXTRA_STAGES: dict[str, Callable[..., object]] = {}
+
+#: stages whose work depends on --quick
+QUICK_AWARE = {"train"}
+
+
+def run(cfg: PipelineConfig, stages: list[str] | None = None, quick: bool = False) -> None:
+    for name in stages or list(STAGES):
+        log.info("── stage: %s", name)
+        start = time.perf_counter()
+        fn = STAGES.get(name) or EXTRA_STAGES[name]
+        if name in QUICK_AWARE:
+            fn(cfg, quick=quick)
+        else:
+            fn(cfg)
+        log.info("   done in %.1fs", time.perf_counter() - start)

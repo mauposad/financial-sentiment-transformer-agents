@@ -63,3 +63,71 @@ def tokenizer(tmp_path_factory):
     d = tmp_path_factory.mktemp("tok")
     (d / "vocab.txt").write_text("\n".join(VOCAB) + "\n")
     return BertTokenizer(str(d / "vocab.txt"), do_lower_case=True)
+
+
+TINY_CONFIG = """
+seed = 2027
+[paths]
+raw_dir = "data/raw"
+cache_dir = "models/cache"
+reports_dir = "reports"
+site_dir = "docs"
+[data]
+test_size = 0.2
+val_size = 0.2
+tokenizer = "{tok}"
+maxlen = 16
+[model_a]
+epochs = 2
+batch_size = 16
+learning_rate = 1e-3
+[finbert]
+name = "{finbert}"
+batch_size = 8
+[sec]
+ticker = "MSFT"
+labeled = "data/sec/labeled.json"
+[extended]
+seeds = 2
+class_weighted = true
+long_epochs = 3
+long_seeds = 1
+tfidf = true
+[quick]
+epochs = 1
+seeds = 2
+long_epochs = 2
+"""
+
+
+@pytest.fixture
+def project(tmp_path, phrasebank_dir, tokenizer, monkeypatch):
+    """A complete project root (config, synthetic data, tiny tokenizer and FinBERT) with
+    ``load_config`` pointed at it, so ``cli.main`` runs offline."""
+    from transformers import BertConfig, BertForSequenceClassification
+
+    import finsent.cli
+    import finsent.config
+
+    root = tmp_path / "project"
+    (root / "data").mkdir(parents=True)
+    phrasebank_dir.rename(root / "data" / "raw")
+    tok_dir = root / "tok"
+    tokenizer.save_pretrained(tok_dir)
+    cfg = BertConfig(
+        vocab_size=tokenizer.vocab_size, hidden_size=16, num_hidden_layers=1,
+        num_attention_heads=2, intermediate_size=32, num_labels=3,
+        id2label={0: "Neutral", 1: "Positive", 2: "Negative"},
+        label2id={"Neutral": 0, "Positive": 1, "Negative": 2},
+    )  # fmt: skip
+    BertForSequenceClassification(cfg).save_pretrained(root / "finbert")
+    (root / "configs").mkdir()
+    path = root / "configs" / "pipeline.toml"
+    path.write_text(TINY_CONFIG.format(tok=tok_dir, finbert=root / "finbert"))
+    orig = finsent.config.load_config
+
+    def load(p=path, root_dir=root):
+        return orig(path, root=root)
+
+    monkeypatch.setattr(finsent.cli, "load_config", load)
+    return root
