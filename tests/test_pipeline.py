@@ -31,6 +31,9 @@ def test_full_pipeline_offline_and_cached(project):
     assert len(ext["long_curves"]["histories"][0]["val_loss"]) == 3
     assert {r["check"] for r in results["replication"]} >= {"n train", "FinBERT accuracy"}
     assert results["probes"]["finbert"]["n_flips"] == 10
+    figs = {f.stem for f in (project / "reports" / "figures").glob("*.png")}
+    assert {"test_scores", "class_recall", "confusion", "reliability", "minimal_pairs",
+            "learning_curves", "agreement"} <= figs  # fmt: skip
 
     # second run: every fit comes from the cache, so the numbers are identical
     cli.main(["train"])
@@ -103,6 +106,11 @@ def test_api_stages_offline(project, fake_labeler):
     assert set(a["replication"]) == {"1", "2", "3", "4", "5"}
     assert "0." in a["tools"]["finbert_sentiment"]  # numbers filled in
     assert json.loads((project / "reports" / "agent.json").read_text())["runs"]
+    from finsent.pipeline import figures
+
+    cli.main(["train", "--quick"])  # fits are cached from the stages above
+    figures.run(cfg)  # now with llm.json and agent.json
+    assert (project / "reports" / "figures" / "agent_tests.png").exists()
 
 
 def load_config_full(cfg):
