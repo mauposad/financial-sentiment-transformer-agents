@@ -34,6 +34,11 @@ def make_phrasebank(n: int = 150, seed: int = 0) -> pd.DataFrame:
 
 
 @pytest.fixture
+def phrasebank_df():
+    return make_phrasebank()
+
+
+@pytest.fixture
 def phrasebank_dir(tmp_path):
     """A raw dir in the Kaggle download's layout: all-data.csv + four agreement files."""
     df = make_phrasebank()
