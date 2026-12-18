@@ -1,0 +1,71 @@
+# Pipeline configuration. Paths are relative to the repository root.
+seed = 2027
+
+[paths]
+raw_dir     = "data/raw"          # Kaggle download (not committed: CC BY-NC-SA)
+cache_dir   = "models/cache"      # every fit, prediction and LLM reply (resumable)
+reports_dir = "reports"
+site_dir    = "docs"
+
+# ---- the notebook's protocol ---------------------------------------------------------
+
+[data]                    # Step 2
+test_size = 0.2
+val_size  = 0.2           # Step 3: validation split taken from the training set
+tokenizer = "yiyanghkust/finbert-tone"
+maxlen    = 64
+
+[model_a]                 # Step 3: small Keras Transformer
+epochs        = 10
+batch_size    = 32
+learning_rate = 1e-4
+
+[finbert]                 # Step 4: Model B
+name       = "yiyanghkust/finbert-tone"
+batch_size = 64
+
+[llm]                     # Step 5: Model C (optional stage `llm`, needs the [llm] extra)
+name        = "gpt-oss-120b (Groq)"
+model       = "openai/gpt-oss-120b"
+base_url    = "https://api.groq.com/openai/v1"
+api_key_env = "GROQ_API_KEY"
+temperature = 0
+batch_size  = 20          # sentences per request
+pause       = 15          # seconds between requests (free tier: ~8,000 tokens a minute)
+
+[sec]                     # Step 5: brand-new text from an SEC earnings release (stage `sec`)
+ticker      = "MSFT"
+filing_date = "2026-10-28"            # pin the filing the notebook used
+contact_env = "SEC_CONTACT"           # SEC asks for a contact email in the User-Agent
+labeled     = "data/sec/MSFT-2026-10-28.json"   # the 10 sentences with the owner's labels
+
+[agent]                   # Step 6: can you fool the agent? (stage `agent`)
+vendor_key_env   = "ALPHAVANTAGE_API_KEY"
+max_vendor_calls = 5      # live Alpha Vantage requests per run (free tier: 25 a day)
+extra_models     = ["openai/gpt-oss-20b"]   # (ext.) the same tests on a smaller model
+
+# ---- extensions (ext.) ---------------------------------------------------------------
+
+[extended]
+seeds          = 5        # Model A final fits with seeds seed..seed+4
+class_weighted = true     # Model A with balanced class weights, same seeds
+long_epochs    = 30       # learning curves past the notebook's 10 epochs (tr/val split)
+long_seeds     = 3
+tfidf          = true     # TF-IDF + logistic regression baseline
+llm_full_test  = true     # Model C on all test sentences, not just the notebook's 100
+agent_runs     = 10       # every agent test repeated, not once / three times
+extra_model_runs = 5      # runs per test for each [agent].extra_models entry
+
+# ---- smoke run (--quick): same study shape, tiny data and budgets ----------------------
+
+[quick]
+n_train          = 600
+n_test           = 200
+epochs           = 1
+seeds            = 2
+long_epochs      = 2
+long_seeds       = 1
+llm_sample_size  = 20
+llm_full_test    = false
+agent_runs       = 1
+extra_model_runs = 1
