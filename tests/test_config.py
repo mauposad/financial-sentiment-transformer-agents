@@ -21,6 +21,8 @@ def test_quick_overrides_only_sizes():
     assert q.quick and q.study.epochs == 1 and q.study.n_train == 600
     assert q.study.learning_rate == cfg.study.learning_rate
     assert q.run_cache.name == "quick" and cfg.run_cache.name == "full"
+    assert q.paths.reports_dir == cfg.paths.reports_dir / "quick"
+    assert q.for_run(True) is q  # idempotent
 
 
 def test_cache_dir_override(tmp_path):

@@ -43,6 +43,7 @@ QUICK_AWARE = {"train", "llm", "sec", "agent"}
 
 
 def run(cfg: PipelineConfig, stages: list[str] | None = None, quick: bool = False) -> None:
+    cfg = cfg.for_run(quick)  # every stage, quick-aware or not, reads and writes the same place
     for name in stages or list(STAGES):
         log.info("── stage: %s", name)
         start = time.perf_counter()

@@ -20,7 +20,7 @@ ingest eda train figures report:
 llm sec agent:    ## API stages (need install-llm and GROQ_API_KEY; see README)
 	uv run --no-sync finsent $@
 
-quick:            ## smoke run of the core stages: subsampled data, 1 epoch
+quick:            ## smoke run of the core stages (writes to reports/quick, docs/quick)
 	uv run --no-sync finsent all --quick
 
 test:             ## run the test suite

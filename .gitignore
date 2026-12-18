@@ -225,6 +225,8 @@ __marimo__/
 # project
 data/raw/
 models/
+reports/quick/
+docs/quick/
 *.keras
 *.h5
 *.ipynb

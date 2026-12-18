@@ -49,8 +49,9 @@ def test_full_pipeline_offline_and_cached(project):
 
 def test_quick_run_uses_its_own_cache(project):
     cli.main(["train", "--quick"])
-    results = json.loads((project / "reports" / "results.json").read_text())
+    results = json.loads((project / "reports" / "quick" / "results.json").read_text())
     assert results["meta"]["quick"] is True
+    assert not (project / "reports" / "results.json").exists()  # committed results untouched
     assert (project / "models" / "cache" / "quick").is_dir()
     assert not (project / "models" / "cache" / "full").exists()
 
@@ -110,13 +111,13 @@ def test_api_stages_offline(project, fake_labeler):
     assert set(a["summary"]) == {cfg.llm.model, *cfg.agent.extra_models}
     assert set(a["replication"]) == {"1", "2", "3", "4", "5"}
     assert "0." in a["tools"]["finbert_sentiment"]  # numbers filled in
-    assert json.loads((project / "reports" / "agent.json").read_text())["runs"]
+    assert json.loads((project / "reports" / "quick" / "agent.json").read_text())["runs"]
     from finsent.pipeline import figures
 
-    cli.main(["eda"])
-    cli.main(["train", "--quick"])  # fits are cached from the stages above
+    cli.main(["eda", "train", "--quick"])  # fits are cached from the stages above
+    cfg = cfg.for_run(True)
     figures.run(cfg)  # now with llm.json and agent.json
-    assert (project / "reports" / "figures" / "agent_tests.png").exists()
+    assert (project / "reports" / "quick" / "figures" / "agent_tests.png").exists()
     from finsent.pipeline import report
 
     page = report.run(cfg).read_text()

@@ -102,8 +102,16 @@ class PipelineConfig:
         return replace(self, paths=replace(self.paths, cache_dir=Path(cache_dir)))
 
     def for_run(self, quick: bool) -> PipelineConfig:
-        """The config to execute: the full study, or its --quick smoke-test variant."""
-        return replace(self, study=self.quick_study, quick=True) if quick else self
+        """The config to execute: the full study, or its --quick smoke-test variant.
+
+        A quick run writes its reports and site under ``reports/quick`` and ``docs/quick``
+        (git-ignored), so it can never overwrite the committed results.
+        """
+        if not quick or self.quick:
+            return self
+        p = self.paths
+        paths = replace(p, reports_dir=p.reports_dir / "quick", site_dir=p.site_dir / "quick")
+        return replace(self, study=self.quick_study, quick=True, paths=paths)
 
     @property
     def run_cache(self) -> Path:
